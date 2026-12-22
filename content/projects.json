@@ -36,6 +36,8 @@
     "type": {"ru": "Документальный",  "en": "Documentary"},
     "year": 2023,
     "text": {"ru": "",  "en": ""},
+    "mark": "ges2.png",
+    "mark_pos": "top-right",
     "kinescope": "https://kinescope.io/mv9WHFi5scQCA2KDTucdX6"
   },
   {

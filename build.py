@@ -544,6 +544,8 @@ body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .lb-cap span{color:var(--mute)}
 .frame>.mark{display:grid;place-items:center;pointer-events:none;transition:opacity .2s ease}
 .mark img{width:7%;height:auto;filter:drop-shadow(0 0 14px rgba(0,0,0,.45))}
+.frame>.mark.tr{place-items:start end;padding:12px;background:radial-gradient(ellipse 38% 52% at 92% 8%,rgba(8,8,8,.82) 25%,rgba(8,8,8,0))}
+.mark.tr img{width:13%}
 .frame>.pv.on~.mark{opacity:0}
 .frame>.badge{inset:12px auto auto 12px;width:auto;height:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 8px;background:rgba(11,11,11,.72);font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase}
 .eps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:16px}
@@ -748,7 +750,10 @@ def work_page(pg, projects, posters, logo):
         if p.get("badge"):
             overlay = f'<span class="badge">{SERIES_ICON}{esc(pg.t(p["badge"]))}</span>' + overlay
         if p.get("mark"):
-            overlay = f'<span class="mark"><img src="/marks/{esc(p["mark"])}" alt="" width="400" height="402" decoding="async"></span>' + overlay
+            head = (STATIC / "marks" / p["mark"]).read_bytes()[16:24]  # PNG: ширина и высота
+            w, h = int.from_bytes(head[:4], "big"), int.from_bytes(head[4:], "big")
+            corner = " tr" if p.get("mark_pos") == "top-right" else ""
+            overlay = f'<span class="mark{corner}"><img src="/marks/{esc(p["mark"])}" alt="" width="{w}" height="{h}" decoding="async"></span>' + overlay
         eps = episodes(pg, p)
         desc += f"<template>{eps}</template>" if eps else ""
         kind = esc(pg.t(p.get("type_short") or p["type"]))
