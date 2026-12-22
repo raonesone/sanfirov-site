@@ -103,5 +103,4 @@ if __name__ == "__main__":
     else:
         t = pick(src)
     length = float(sys.argv[3]) if len(sys.argv) > 3 else LEN
-    first = json.loads((ROOT / "content/projects.json").read_text())[0]["slug"]
-    encode(slug, src, t, big=(slug == first), length=length)
+    encode(slug, src, t, length=length)

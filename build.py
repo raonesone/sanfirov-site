@@ -189,7 +189,6 @@ def find_stills(p):
 
 
 POSTER_WIDTHS = (480, 800, 1200, 1600, 1920)
-COVER_SIZES = "(max-width: 1000px) 100vw, 67vw"
 TILE_SIZES = "(max-width: 640px) calc(100vw - 32px), (max-width: 1000px) 50vw, 33vw"
 
 
@@ -417,12 +416,8 @@ main{flex:1 0 auto}
 .tile:hover .ov,.tile:focus-visible .ov{opacity:1;transform:none}
 }
 @media not all and (hover:hover){.frame>.ov{display:none}}
-.tile.cover{grid-column:span 2;grid-row:span 2}
-.tile.cover .frame{aspect-ratio:auto;flex:1;min-height:0}
-.tile.cover .cap-row b{font-size:20px}
-.tile.cover .ov p{font-size:16px}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.cover{grid-row:auto}.tile.cover .frame{aspect-ratio:16/9;flex:none}}
-@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}.tile.cover{grid-column:auto}}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}}
 
 .about{display:flex;flex-direction:column;gap:clamp(40px,4.4vw,64px);padding:24px 0 88px}
 .about p{margin:0}
@@ -753,8 +748,8 @@ def work_page(pg, projects, posters, logo):
         desc += f"<template>{eps}</template>" if eps else ""
         kind = esc(pg.t(p.get("type_short") or p["type"]))
         tiles.append(
-            f'<a class="tile{" cover" if i == 0 else ""}" href="{pg.url("project:" + p["slug"])}"{lightbox_attrs(pg, p)}>'
-            f'{frame(p, posters[p["slug"]], title, eager=i < 3, high=i == 0, overlay=overlay, sizes=COVER_SIZES if i == 0 else None, preview=hover_video(p))}'
+            f'<a class="tile" href="{pg.url("project:" + p["slug"])}"{lightbox_attrs(pg, p)}>'
+            f'{frame(p, posters[p["slug"]], title, eager=i < 3, high=i == 0, overlay=overlay, preview=hover_video(p))}'
             f'<div class="cap"><div class="cap-row"><b>{esc(title)}</b><span>{kind}</span></div>{desc}</div></a>')
     body = f"""{header(pg)}
 <main>
@@ -765,7 +760,7 @@ def work_page(pg, projects, posters, logo):
 </main>
 {footer(pg, logo=logo)}"""
     first = posters[projects[0]["slug"]] if projects else None
-    preload = dict(first, sizes=COVER_SIZES) if first else None
+    preload = dict(first, sizes=TILE_SIZES) if first else None
     title = f'{pg.t(pg.site["name"])} — {pg.t(pg.site["role"])}'
     write(pg.url("work"), document(pg, title, body, og_image=first and first["src"], preload_img=preload))
 

@@ -24,19 +24,19 @@
     "kinescope": "https://kinescope.io/b8B1EAEGhKHMot9pogz2Qn"
   },
   {
+    "slug": "lab-01001",
+    "title": {"ru": "01001 Lab",  "en": "01001 Lab"},
+    "type": {"ru": "Реклама",  "en": "Commercial"},
+    "text": {"ru": "", "en": ""},
+    "kinescope": "https://kinescope.io/jMTXBRcA2SGDBdu9WFFvE1"
+  },
+  {
     "slug": "kollab",
     "title": {"ru": "ГЭС2: Коллаб",  "en": "GES2 COLLAB"},
     "type": {"ru": "Документальный",  "en": "Documentary"},
     "year": 2023,
     "text": {"ru": "",  "en": ""},
     "kinescope": "https://kinescope.io/mv9WHFi5scQCA2KDTucdX6"
-  },
-  {
-    "slug": "lab-01001",
-    "title": {"ru": "01001 Lab",  "en": "01001 Lab"},
-    "type": {"ru": "Реклама",  "en": "Commercial"},
-    "text": {"ru": "", "en": ""},
-    "kinescope": "https://kinescope.io/jMTXBRcA2SGDBdu9WFFvE1"
   },
   {
     "slug": "sber",
@@ -57,12 +57,11 @@
     ]
   },
   {
-    "slug": "dobroshrift",
-    "title": {"ru": "L'ONE — Доброшрифт",  "en": "L'ONE — Dobroshrift"},
-    "type": {"ru": "Социальный",  "en": "Social"},
-    "year": 2021,
-    "text": {"ru": "",  "en": ""},
-    "kinescope": "https://kinescope.io/xkttXbGY2Rav22mGcQG8nH"
+    "slug": "open-studios",
+    "title": {"ru": "Открытые студии 14 сезон",  "en": "Open Studios Season 14"},
+    "type": {"ru": "Документальный",  "en": "Documentary"},
+    "text": {"ru": "", "en": ""},
+    "kinescope": "https://kinescope.io/oKs7Kxhemhow4nhZSgnUAs"
   },
   {
     "slug": "yarkoe-solntse",
@@ -93,6 +92,14 @@
     "type": {"ru": "Документальный",  "en": "Documentary"},
     "text": {"ru": "",  "en": ""},
     "kinescope": "https://kinescope.io/eWpJ9KRvmtwtwChWku8mRy"
+  },
+  {
+    "slug": "dobroshrift",
+    "title": {"ru": "L'ONE — Доброшрифт",  "en": "L'ONE — Dobroshrift"},
+    "type": {"ru": "Социальный",  "en": "Social"},
+    "year": 2021,
+    "text": {"ru": "",  "en": ""},
+    "kinescope": "https://kinescope.io/xkttXbGY2Rav22mGcQG8nH"
   },
   {
     "slug": "tanaker",
