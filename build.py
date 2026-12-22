@@ -91,6 +91,10 @@ def load_projects():
             warnings.append(f"{slug}: это заглушка (placeholder: true)")
         elif not p["kinescope_id"]:
             warnings.append(f"{slug}: нет ссылки на Kinescope")
+        for n, ep in enumerate(p.get("series") or [], 1):
+            ep["kinescope_id"] = kinescope_id(ep.get("kinescope"))
+            if not ep["kinescope_id"] or not (ep.get("title") or {}).get("ru") or not (ep.get("title") or {}).get("en"):
+                fail(f"{where} ({slug}), серия №{n}: нужны kinescope, title.ru и title.en")
         out.append(p)
     return out
 
@@ -201,6 +205,11 @@ ICONS = {
 PLAY_ICON = '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'
 
 
+SERIES_ICON = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M5 7h14"/>'
+               '<rect x="3" y="11" width="18" height="10" rx="1.5"/></svg>')
+
+
 def icon(name, size=24, stroke=1.9):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -228,6 +237,7 @@ UI = {
     "all_work": {"ru": "← Все работы", "en": "← All work"},
     "next": {"ru": "Следующий проект →", "en": "Next project →"},
     "works": {"ru": "Работы", "en": "Work"},
+    "episodes": {"ru": "Выберите фильм", "en": "Choose a film"},
 }
 
 
@@ -537,6 +547,17 @@ body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .lb-nav:hover{opacity:.6}
 .lb-cap b{font:700 20px/1 var(--cond)}
 .lb-cap span{color:var(--mute)}
+.frame>.badge{inset:12px auto auto 12px;width:auto;height:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 8px;background:rgba(11,11,11,.72);font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase}
+.eps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+.ep{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;background:none;border:0;color:var(--mute);font:400 13px/1.25 "Sofia Sans",system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .2s}
+.ep-i{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#151514}
+.ep-i img{width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .2s}
+.ep-i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.ep:hover,.ep[aria-current]{color:var(--fg)}
+.ep:hover img,.ep[aria-current] img{opacity:1}
+.ep[aria-current] .ep-i::after{transform:none}
+.lb.ser .lb-box{width:min(100%,calc((100vh - 310px)*16/9))}
+@media (max-width:720px){.eps{grid-auto-columns:136px;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none;scroll-snap-type:x proximity}.eps::-webkit-scrollbar{display:none}.ep{scroll-snap-align:start}.lb.ser .lb-box{width:100%}.lb.ser .lb-t{flex-direction:column;gap:4px}.lb.ser .lb-t span{font-size:12px}}
 .lb-x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:var(--pad);display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--fg);font:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
 .lb-x:hover{opacity:.7}
 @media (max-width:720px){.lb{padding:64px 16px 24px}.lb-cap b{font-size:18px}}
@@ -548,12 +569,16 @@ var m=d.getElementById('menu'),o=d.querySelector('[data-open]'),c=d.querySelecto
 function shut(){m.hidden=true;d.body.style.overflow='';o.setAttribute('aria-expanded','false');o.focus()}
 if(m&&o&&c){o.onclick=function(){m.hidden=false;d.body.style.overflow='hidden';o.setAttribute('aria-expanded','true');c.focus()};c.onclick=shut;
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)shut()})}
+function mark(st,x){st.querySelectorAll('.ep').forEach(function(y){if(y===x)y.setAttribute('aria-current','true');else y.removeAttribute('aria-current')});
+st.scrollTo({left:x.offsetLeft-st.offsetLeft-(st.clientWidth-x.offsetWidth)/2,behavior:'smooth'})}
 d.querySelectorAll('.player[data-kinescope]').forEach(function(p){var b=p.querySelector('button'),warm=0;
 function pre(){if(warm)return;warm=1;var l=d.createElement('link');l.rel='preconnect';l.href='https://kinescope.io';d.head.appendChild(l)}
 b.addEventListener('pointerenter',pre);b.addEventListener('focus',pre);
 b.onclick=function(){var f=d.createElement('iframe');f.src='https://kinescope.io/embed/'+p.dataset.kinescope+'?autoplay=1';
 f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write';f.allowFullscreen=true;
-f.title=b.getAttribute('aria-label');p.replaceChildren(f)}});
+f.title=b.getAttribute('aria-label');p.replaceChildren(f)};
+var st=p.parentNode.querySelector('.eps');if(st)st.addEventListener('click',function(e){var x=e.target.closest('.ep');if(!x)return;mark(st,x);p.dataset.kinescope=x.dataset.k;
+b.setAttribute('aria-label',x.dataset.t);b.onclick();p.scrollIntoView({block:'nearest',behavior:'smooth'})})});
 d.querySelectorAll('.car').forEach(function(car){var pf=car.querySelector('.pframe,.vframe'),im=pf.querySelectorAll('.pimg'),n=im.length,cur=0,sx=0,sw=0,
 vp=car.querySelector('.vplay'),vt=car.querySelector('.vtitle');
 function load(k){var x=im[(k+n)%n];if(x.dataset.src){if(x.dataset.srcset)x.srcset=x.dataset.srcset;x.src=x.dataset.src;delete x.dataset.src;delete x.dataset.srcset}}
@@ -573,22 +598,27 @@ g.addEventListener('pointerover',heat);g.addEventListener('focusin',heat);
 function close(back){if(!lb)return;lb.remove();lb=null;d.body.style.overflow='';if(last)last.focus({preventScroll:true});if(back&&pushed){pushed=0;history.back()}}
 function show(i){idx=(i+tiles.length)%tiles.length;var a=tiles[idx],f=lb.querySelector('iframe');last=a;
 lb.setAttribute('aria-label',a.dataset.title);lb.querySelector('.lb-t b').textContent=a.dataset.title;lb.querySelector('.lb-t span').textContent=a.dataset.meta;
-f.title=a.dataset.title;f.src='https://kinescope.io/embed/'+a.dataset.kinescope+'?autoplay=1';if(pushed)history.replaceState({lb:1},'',a.href)}
+f.title=a.dataset.title;f.src='https://kinescope.io/embed/'+a.dataset.kinescope+'?autoplay=1';
+var old=lb.querySelector('.eps'),tp=a.querySelector('template');if(old)old.remove();lb.classList.toggle('ser',!!tp);
+if(tp){lb.querySelector('.lb-box').appendChild(tp.content.cloneNode(true));lb.querySelector('.eps').addEventListener('click',function(e){var x=e.target.closest('.ep');if(x)ep(x)});cap(lb.querySelector('.ep'))}if(pushed)history.replaceState({lb:1},'',a.href)}
+function cap(x){lb.querySelector('.lb-t b').textContent=last.dataset.title+' — '+x.dataset.t}
+function ep(x){var f=lb.querySelector('iframe');mark(x.parentNode,x);cap(x);f.title=x.dataset.t;f.src='https://kinescope.io/embed/'+x.dataset.k+'?autoplay=1'}
+function step(n){var c=lb.querySelector('.ep[aria-current]'),x=c&&(n>0?c.nextElementSibling:c.previousElementSibling);if(x)ep(x);else show(idx+n)}
 function open(a){close(0);lb=d.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
 lb.innerHTML='<button class="lb-x" type="button"></button><div class="lb-box"><div class="lb-video"><iframe allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write" allowfullscreen></iframe></div><div class="lb-cap"><button class="lb-nav" type="button" data-d="-1">'+AR+'M19 12H5m6-6-6 6 6 6"/></svg></button><div class="lb-t"><b></b><span></span></div><button class="lb-nav" type="button" data-d="1">'+AR+'M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>';
 var x=lb.querySelector('.lb-x'),nv=lb.querySelectorAll('.lb-nav');x.textContent=g.dataset.close;
 nv[0].setAttribute('aria-label',g.dataset.prev);nv[1].setAttribute('aria-label',g.dataset.next);
-nv.forEach(function(b){b.onclick=function(){show(idx+(+b.dataset.d))}});
+nv.forEach(function(b){b.onclick=function(){step(+b.dataset.d)}});
 x.onclick=function(){close(1)};lb.addEventListener('click',function(ev){if(ev.target===lb||ev.target.classList.contains('lb-box'))close(1)});
 var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1))},{passive:true});
+lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50&&!e.target.closest('.eps'))step(dx<0?1:-1)},{passive:true});
 d.body.appendChild(lb);d.body.style.overflow='hidden';history.pushState({lb:1},'',a.href);pushed=1;show(tiles.indexOf(a));
 requestAnimationFrame(function(){lb&&lb.classList.add('on')});x.focus()}
 g.addEventListener('click',function(e){var a=e.target.closest('a.tile[data-kinescope]');
 if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();open(a)});
 addEventListener('popstate',function(){pushed=0;close(0)});
 d.addEventListener('keydown',function(e){if(!lb)return;
-if(e.key==='Escape')close(1);else if(e.key==='ArrowRight')show(idx+1);else if(e.key==='ArrowLeft')show(idx-1);
+if(e.key==='Escape')close(1);else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
 else if(e.key==='Tab'){var fs=[].slice.call(lb.querySelectorAll('button,iframe')),k=fs.indexOf(d.activeElement);
 if(e.shiftKey&&k<=0){e.preventDefault();fs[fs.length-1].focus()}else if(!e.shiftKey&&(k===fs.length-1||k<0)){e.preventDefault();fs[0].focus()}}})}
 function warmAnim(){d.querySelectorAll('.anim[data-sprite]').forEach(function(a){var sp=a.querySelector('.sp'),u=a.dataset.sprite,i=new Image();i.onload=function(){sp.style.backgroundImage='url('+u+')';a.classList.add('ready')};i.src=u})}
@@ -691,6 +721,17 @@ def lightbox_attrs(pg, p):
             f' data-meta="{esc(meta)}"')
 
 
+def episodes(pg, p):
+    """Strip of films under the player for a project with "series"."""
+    items = ""
+    for i, ep in enumerate(p.get("series") or []):
+        name = esc(pg.t(ep["title"]))
+        pic = img_tag(ep["info"], "", "(max-width: 720px) 150px, 14vw", eager=True) if ep.get("info") else ""
+        items += (f'<button class="ep" type="button" data-k="{esc(ep["kinescope_id"])}" data-t="{name}"'
+                  f'{" aria-current=true" if i == 0 else ""}><span class="ep-i">{pic}</span><span class="ep-t">{name}</span></button>')
+    return f'<div class="eps" role="group" aria-label="{UI["episodes"][pg.lang]}">{items}</div>' if items else ""
+
+
 def hover_video(p):
     """Short silent loop played on hover (desktop only), loaded on first hover."""
     if not (STATIC / "hover" / f'{p["slug"]}.mp4').exists():
@@ -706,10 +747,15 @@ def work_page(pg, projects, posters, logo):
         text = pg.t(p.get("text") or {"ru": "", "en": ""})
         overlay = f'<div class="ov"><p>{esc(text)}</p></div>' if text else ""
         desc = f'<p class="cap-d">{esc(text)}</p>' if text else ""
+        if p.get("badge"):
+            overlay = f'<span class="badge">{SERIES_ICON}{esc(pg.t(p["badge"]))}</span>' + overlay
+        eps = episodes(pg, p)
+        desc += f"<template>{eps}</template>" if eps else ""
+        kind = esc(pg.t(p.get("type_short") or p["type"]))
         tiles.append(
             f'<a class="tile{" cover" if i == 0 else ""}" href="{pg.url("project:" + p["slug"])}"{lightbox_attrs(pg, p)}>'
             f'{frame(p, posters[p["slug"]], title, eager=i < 3, high=i == 0, overlay=overlay, sizes=COVER_SIZES if i == 0 else None, preview=hover_video(p))}'
-            f'<div class="cap"><div class="cap-row"><b>{esc(title)}</b><span>{meta_line(pg, p)}</span></div>{desc}</div></a>')
+            f'<div class="cap"><div class="cap-row"><b>{esc(title)}</b><span>{kind}</span></div>{desc}</div></a>')
     body = f"""{header(pg)}
 <main>
 <h1 class="sr">{esc(pg.t(pg.site["name"]))} — {UI["works"][pg.lang]}</h1>
@@ -840,6 +886,7 @@ def project_page(pg, p, nxt, poster, big_poster, stills):
     body = f"""{header(pg)}
 <main class="proj">
 {player}
+{episodes(pg, p)}
 <div class="pinfo">
 <div>
 <h1 class="ptitle">{esc(title)}</h1>
@@ -925,6 +972,9 @@ def build():
         src = find_poster(p)
         posters[p["slug"]] = image(src, POSTER_WIDTHS) if src else None
         big_posters[p["slug"]] = image(src, POSTER_WIDTHS + (2560,)) if src else None
+        for ep in p.get("series") or []:
+            pic = MEDIA / "series" / p["slug"] / ep.get("image", "")
+            ep["info"] = image(pic, (240, 480), quality=76) if pic.is_file() else None
         stills[p["slug"]] = [image(s, (800, 1200, 1600)) for s in find_stills(p)]
 
     pages = []

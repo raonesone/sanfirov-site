@@ -4,6 +4,7 @@
     python3 tools/hover_clip.py <slug>            pick the most dynamic 4.4 s automatically
     python3 tools/hover_clip.py <slug> 0:12       start at a given timecode
     python3 tools/hover_clip.py <slug> 0:10 10    start + length in seconds
+    python3 tools/hover_clip.py <slug> cut 5+0.4 13.1+2.4 …   fast montage: start+length of every shot
 
 Downloads the 480p rendition from the project's public Kinescope stream into
 .cache/hover/, finds a lively window (skips intro/outro, black and cut-heavy
@@ -79,9 +80,23 @@ def encode(slug, src, t, big=False, length=LEN):
     print(f"{dst.relative_to(ROOT)}  start {t:.1f}s  {dst.stat().st_size // 1024} KB")
 
 
+def montage(slug, src, shots):
+    """Join short 16:9 shots (start, length) into one loop."""
+    dst = ROOT / "static/hover" / f"{slug}.mp4"
+    parts = "".join(f"[0:v]trim={a}:{a + n},setpts=PTS-STARTPTS[s{i}];" for i, (a, n) in enumerate(shots))
+    parts += "".join(f"[s{i}]" for i in range(len(shots)))
+    subprocess.run([FF, "-nostdin", "-y", "-loglevel", "error", "-i", str(src), "-an", "-filter_complex",
+                    f"{parts}concat=n={len(shots)},scale=640:360:flags=lanczos,fps=25,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-profile:v", "main", "-movflags", "+faststart", str(dst)], check=True)
+    print(f"{dst.relative_to(ROOT)}  {len(shots)} shots, {sum(n for _, n in shots):.1f}s  {dst.stat().st_size // 1024} KB")
+
+
 if __name__ == "__main__":
     slug = sys.argv[1]
     src = source(slug)
+    if sys.argv[2:3] == ["cut"]:
+        montage(slug, src, [tuple(map(float, x.split("+"))) for x in sys.argv[3:]])
+        sys.exit()
     if len(sys.argv) > 2:
         mm, ss = (["0"] + sys.argv[2].split(":"))[-2:]
         t = int(mm) * 60 + float(ss)

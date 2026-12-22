@@ -32,6 +32,31 @@
     "kinescope": "https://kinescope.io/mv9WHFi5scQCA2KDTucdX6"
   },
   {
+    "slug": "lab-01001",
+    "title": {"ru": "01001 Lab",  "en": "01001 Lab"},
+    "type": {"ru": "Реклама",  "en": "Commercial"},
+    "text": {"ru": "", "en": ""},
+    "kinescope": "https://kinescope.io/jMTXBRcA2SGDBdu9WFFvE1"
+  },
+  {
+    "slug": "sber",
+    "title": {"ru": "Научная премия Сбера",  "en": "Sber Science Award"},
+    "type": {"ru": "Серия документальных фильмов",  "en": "Documentary series"},
+    "type_short": {"ru": "Документальная серия",  "en": "Documentary series"},
+    "badge": {"ru": "Трейлер + 6 фильмов",  "en": "Trailer + 6 films"},
+    "text": {"ru": "", "en": ""},
+    "kinescope": "https://kinescope.io/kAScTFK1XArhC8k9BFaHtG",
+    "series": [
+      {"image": "trailer.jpg", "kinescope": "https://kinescope.io/kAScTFK1XArhC8k9BFaHtG", "title": {"ru": "Трейлер", "en": "Trailer"}},
+      {"image": "tupikina.jpg", "kinescope": "https://kinescope.io/qaETAd3pH6TPsYTEpgBUp7", "title": {"ru": "Елена Тупикина", "en": "Elena Tupikina"}},
+      {"image": "fedin.jpg", "kinescope": "https://kinescope.io/4j8AjSR5vCFrJj5Vb1HGVF", "title": {"ru": "Владимир Федин", "en": "Vladimir Fedin"}},
+      {"image": "pchitskaya.jpg", "kinescope": "https://kinescope.io/gj9kkPaWDmnPV9rE1mrM3V", "title": {"ru": "Екатерина Пчицкая", "en": "Ekaterina Pchitskaya"}},
+      {"image": "gasnikov.jpg", "kinescope": "https://kinescope.io/wfeVe2egd7Di9PgLJZ7hqE", "title": {"ru": "Александр Гасников", "en": "Alexander Gasnikov"}},
+      {"image": "cherepanov.jpg", "kinescope": "https://kinescope.io/jPgFbtzNLhMW7yJDm3PszV", "title": {"ru": "Егор Черепанов", "en": "Egor Cherepanov"}},
+      {"image": "kulbachinsky.jpg", "kinescope": "https://kinescope.io/ovocX8suaRK6wd2LEbmxrk", "title": {"ru": "Андрей Кульбачинский", "en": "Andrey Kulbachinsky"}}
+    ]
+  },
+  {
     "slug": "dobroshrift",
     "title": {"ru": "L'ONE — Доброшрифт",  "en": "L'ONE — Dobroshrift"},
     "type": {"ru": "Социальный",  "en": "Social"},
@@ -48,6 +73,13 @@
     "kinescope": "https://kinescope.io/wopCbQPT1TbT7ZzLhbKG4G"
   },
   {
+    "slug": "shulz",
+    "title": {"ru": "Shulz",  "en": "Shulz"},
+    "type": {"ru": "Реклама",  "en": "Commercial"},
+    "text": {"ru": "",  "en": ""},
+    "kinescope": "https://kinescope.io/dvvK2ZMzgUt6qLno64nAfU"
+  },
+  {
     "slug": "leto",
     "title": {"ru": "Лето",  "en": "Leto"},
     "type": {"ru": "Клип",  "en": "Music"},
@@ -61,13 +93,6 @@
     "type": {"ru": "Документальный",  "en": "Documentary"},
     "text": {"ru": "",  "en": ""},
     "kinescope": "https://kinescope.io/eWpJ9KRvmtwtwChWku8mRy"
-  },
-  {
-    "slug": "shulz",
-    "title": {"ru": "Shulz",  "en": "Shulz"},
-    "type": {"ru": "Реклама",  "en": "Commercial"},
-    "text": {"ru": "",  "en": ""},
-    "kinescope": "https://kinescope.io/dvvK2ZMzgUt6qLno64nAfU"
   },
   {
     "slug": "tanaker",
