@@ -43,14 +43,15 @@
     "title": {"ru": "Научная премия Сбера",  "en": "Sber Science Award"},
     "type": {"ru": "Серия документальных фильмов",  "en": "Documentary series"},
     "type_short": {"ru": "Документальная серия",  "en": "Documentary series"},
+    "mark": "sber.png",
     "badge": {"ru": "Трейлер + 6 фильмов",  "en": "Trailer + 6 films"},
     "text": {"ru": "", "en": ""},
-    "kinescope": "https://kinescope.io/kAScTFK1XArhC8k9BFaHtG",
+    "kinescope": "https://kinescope.io/gj9kkPaWDmnPV9rE1mrM3V",
     "series": [
+      {"image": "pchitskaya.jpg", "kinescope": "https://kinescope.io/gj9kkPaWDmnPV9rE1mrM3V", "title": {"ru": "Екатерина Пчицкая", "en": "Ekaterina Pchitskaya"}},
       {"image": "trailer.jpg", "kinescope": "https://kinescope.io/kAScTFK1XArhC8k9BFaHtG", "title": {"ru": "Трейлер", "en": "Trailer"}},
       {"image": "tupikina.jpg", "kinescope": "https://kinescope.io/qaETAd3pH6TPsYTEpgBUp7", "title": {"ru": "Елена Тупикина", "en": "Elena Tupikina"}},
       {"image": "fedin.jpg", "kinescope": "https://kinescope.io/4j8AjSR5vCFrJj5Vb1HGVF", "title": {"ru": "Владимир Федин", "en": "Vladimir Fedin"}},
-      {"image": "pchitskaya.jpg", "kinescope": "https://kinescope.io/gj9kkPaWDmnPV9rE1mrM3V", "title": {"ru": "Екатерина Пчицкая", "en": "Ekaterina Pchitskaya"}},
       {"image": "gasnikov.jpg", "kinescope": "https://kinescope.io/wfeVe2egd7Di9PgLJZ7hqE", "title": {"ru": "Александр Гасников", "en": "Alexander Gasnikov"}},
       {"image": "cherepanov.jpg", "kinescope": "https://kinescope.io/jPgFbtzNLhMW7yJDm3PszV", "title": {"ru": "Егор Черепанов", "en": "Egor Cherepanov"}},
       {"image": "kulbachinsky.jpg", "kinescope": "https://kinescope.io/ovocX8suaRK6wd2LEbmxrk", "title": {"ru": "Андрей Кульбачинский", "en": "Andrey Kulbachinsky"}}

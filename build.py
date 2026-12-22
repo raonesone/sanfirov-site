@@ -542,6 +542,9 @@ body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .lb-nav:hover{opacity:.6}
 .lb-cap b{font:700 20px/1 var(--cond)}
 .lb-cap span{color:var(--mute)}
+.frame>.mark{display:grid;place-items:center;pointer-events:none;transition:opacity .2s ease}
+.mark img{width:7%;height:auto;filter:drop-shadow(0 0 14px rgba(0,0,0,.45))}
+.frame>.pv.on~.mark{opacity:0}
 .frame>.badge{inset:12px auto auto 12px;width:auto;height:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 8px;background:rgba(11,11,11,.72);font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase}
 .eps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:16px}
 .ep{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;background:none;border:0;color:var(--mute);font:400 13px/1.25 "Sofia Sans",system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .2s}
@@ -744,6 +747,8 @@ def work_page(pg, projects, posters, logo):
         desc = f'<p class="cap-d">{esc(text)}</p>' if text else ""
         if p.get("badge"):
             overlay = f'<span class="badge">{SERIES_ICON}{esc(pg.t(p["badge"]))}</span>' + overlay
+        if p.get("mark"):
+            overlay = f'<span class="mark"><img src="/marks/{esc(p["mark"])}" alt="" width="400" height="402" decoding="async"></span>' + overlay
         eps = episodes(pg, p)
         desc += f"<template>{eps}</template>" if eps else ""
         kind = esc(pg.t(p.get("type_short") or p["type"]))
