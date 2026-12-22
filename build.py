@@ -220,6 +220,9 @@ UI = {
     "next_work": {"ru": "Следующая работа", "en": "Next work"},
     "prev_photo": {"ru": "Предыдущее фото", "en": "Previous photo"},
     "next_photo": {"ru": "Следующее фото", "en": "Next photo"},
+    "videos": {"ru": "Видео", "en": "Videos"},
+    "prev_video": {"ru": "Предыдущее видео", "en": "Previous video"},
+    "next_video": {"ru": "Следующее видео", "en": "Next video"},
     "next_portrait": {"ru": "Следующее фото", "en": "Next photo"},
     "watch": {"ru": "Смотреть", "en": "Watch"},
     "all_work": {"ru": "← Все работы", "en": "← All work"},
@@ -411,18 +414,33 @@ main{flex:1 0 auto}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.cover{grid-row:auto}.tile.cover .frame{aspect-ratio:16/9;flex:none}}
 @media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}.tile.cover{grid-column:auto}}
 
-.about{display:flex;flex-wrap:wrap;gap:48px 64px;padding:24px 0 88px}
-.portrait{flex:1 1 340px;max-width:520px;display:flex;flex-direction:column;gap:8px}
+.about{display:flex;flex-direction:column;gap:clamp(40px,4.4vw,64px);padding:24px 0 88px}
+.about p{margin:0}
+.intro{display:flex;flex-direction:column;gap:18px;max-width:980px}
+.intro p{font-size:clamp(18px,1.6vw,23px);line-height:1.55;font-weight:350;color:var(--soft)}
+.intro p:first-child{font:700 clamp(34px,3.7vw,58px)/1 var(--cond);text-transform:uppercase;color:var(--fg)}
+.intro a{text-underline-offset:.18em;text-decoration-thickness:1px;transition:opacity .2s}
+.intro a:hover{opacity:.6}
+/* 2:3 photo and 16:9 video side by side, always the same height: 2/3 : 16/9 = 6 : 16 */
+.media{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,16fr);gap:8px}
+.portrait,.videos{min-width:0;display:flex;flex-direction:column;gap:8px}
 .pframe{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;background:var(--bg);cursor:pointer;overflow:hidden}
-.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left top;opacity:0;transition:opacity .6s ease}
+.media .pframe{flex:1;min-height:0}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .pimg.on{opacity:1}
-.pbtns{display:flex;align-items:center;justify-content:space-between;margin:0 -5px}
-.pbtn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--fg);cursor:pointer;transition:opacity .2s}
+.vframe{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;color-scheme:dark}
+.vplay{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:var(--fg);cursor:pointer}
+.vplay .play-ic{left:20px;top:auto;bottom:20px;width:64px;height:64px;margin:0}
+.vplay:hover .play-ic{transform:scale(1.06)}
+.pbtns{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -5px}
+.pbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--fg);cursor:pointer;transition:opacity .2s}
 .pbtn:hover{opacity:.6}
-.bio{flex:999 1 480px;min-width:0;max-width:820px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.bio-text{display:flex;flex-direction:column;gap:20px;padding-bottom:4px}
-.quote{margin:-6px 0 0;max-width:800px;font:700 clamp(50px,5.3vw,88px)/.94 var(--cond);text-transform:uppercase}
-.bio p{margin:0;max-width:660px;font-size:clamp(18px,1.45vw,21px);line-height:1.6;font-weight:350;color:var(--soft)}
+.vtitle{min-width:0;font:700 20px/1.1 var(--cond);letter-spacing:.02em;text-transform:uppercase;text-align:center}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.bio-text{display:flex;flex-direction:column;gap:20px}
+.quote{margin:-6px 0 0;font:700 clamp(50px,5.3vw,88px)/.94 var(--cond);text-transform:uppercase}
+.bio p{max-width:660px;font-size:clamp(17px,1.35vw,20px);line-height:1.6;font-weight:350;color:var(--soft)}
 
 .contact{position:relative;overflow-x:hidden}
 .contact>.hdr,.contact>main,.contact>.ftr{position:relative;z-index:1}
@@ -480,10 +498,16 @@ body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .nav[aria-current]::before{width:5px;height:5px;margin-right:6px}
 .ftr{margin-top:32px;padding:20px 0 16px;border-top:1px solid var(--line)}
 
-.about{gap:16px;padding:8px 0 48px}
-.portrait{gap:4px;margin-bottom:12px}
-.quote{margin:0 0 8px;font-size:48px}
-.bio{gap:16px}
+.about{gap:32px;padding:8px 0 48px}
+.intro{gap:14px}
+.intro p{font-size:17px}
+.intro p:first-child{font-size:36px}
+.media{grid-template-columns:minmax(0,1fr);gap:20px}
+.portrait,.videos{gap:4px}
+.media .pframe{flex:none}
+.vplay .play-ic{left:12px;bottom:12px;width:52px;height:52px;margin:0}
+.quote{margin:0;font-size:48px}
+.bio{grid-template-columns:minmax(0,1fr);gap:24px}
 .bio-text{gap:16px}
 .bio p{font-size:17px}
 .bg img{object-position:10% center}
@@ -530,14 +554,18 @@ b.addEventListener('pointerenter',pre);b.addEventListener('focus',pre);
 b.onclick=function(){var f=d.createElement('iframe');f.src='https://kinescope.io/embed/'+p.dataset.kinescope+'?autoplay=1';
 f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write';f.allowFullscreen=true;
 f.title=b.getAttribute('aria-label');p.replaceChildren(f)}});
-var pf=d.querySelector('.pframe');if(pf){var im=pf.querySelectorAll('.pimg'),n=im.length,cur=0;
+d.querySelectorAll('.car').forEach(function(car){var pf=car.querySelector('.pframe,.vframe'),im=pf.querySelectorAll('.pimg'),n=im.length,cur=0,sx=0,sw=0,
+vp=car.querySelector('.vplay'),vt=car.querySelector('.vtitle');
 function load(k){var x=im[(k+n)%n];if(x.dataset.src){if(x.dataset.srcset)x.srcset=x.dataset.srcset;x.src=x.dataset.src;delete x.dataset.src;delete x.dataset.srcset}}
-var pc=d.querySelector('.pcount');
-function show(k){cur=(k+n)%n;load(cur);load(cur+1);load(cur-1);im.forEach(function(x,q){x.classList.toggle('on',q===cur)});if(pc)pc.textContent=(cur+1)+' / '+n}
-pf.onclick=function(){if(sw){sw=0;return}show(cur+1)};d.querySelectorAll('.pbtn').forEach(function(x){x.onclick=function(){show(cur+(+x.dataset.step))}});
-var sx=0,sw=0;pf.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+function show(k){cur=(k+n)%n;load(cur);load(cur+1);load(cur-1);im.forEach(function(x,q){x.classList.toggle('on',q===cur)});
+if(vp){var f=pf.querySelector('iframe');if(f)f.remove();vp.hidden=false;vt.textContent=im[cur].alt;vp.setAttribute('aria-label',vp.dataset.watch+': '+im[cur].alt)}}
+if(vp){vp.addEventListener('click',function(){if(sw){sw=0;return}var f=d.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+im[cur].dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=im[cur].alt;vp.hidden=true;pf.appendChild(f)})}
+else pf.onclick=function(){if(sw){sw=0;return}show(cur+1)};
+car.querySelectorAll('.pbtn').forEach(function(x){x.onclick=function(){show(cur+(+x.dataset.step))}});
+pf.addEventListener('touchstart',function(e){sw=0;sx=e.touches[0].clientX},{passive:true});
 pf.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){sw=1;show(cur+(dx<0?1:-1))}},{passive:true});
-addEventListener('load',function(){load(1);load(n-1)})}
+addEventListener('load',function(){load(1);load(n-1)})});
 var g=d.querySelector('.grid[data-lb]');if(g){var lb=null,last=null,pushed=0,hot=0,idx=0,tiles=[].slice.call(g.querySelectorAll('a.tile[data-kinescope]'));
 var AR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="';
 function heat(){if(hot)return;hot=1;var l=d.createElement('link');l.rel='preconnect';l.href='https://kinescope.io';d.head.appendChild(l)}
@@ -696,25 +724,55 @@ def work_page(pg, projects, posters, logo):
     write(pg.url("work"), document(pg, title, body, og_image=first and first["src"], preload_img=preload))
 
 
-def about_page(pg, portraits):
-    about = pg.site["about"]
-    sizes = "(max-width: 720px) calc(100vw - 32px), 520px"
-    imgs = []
-    for i, (meta, info) in enumerate(portraits):
-        tag = img_tag(info, pg.t(meta["alt"]), sizes, cls="pimg on" if i == 0 else "pimg", eager=True, high=i == 0)
-        if i:  # later photos load only when they are about to be shown
+def rich(text):
+    """Escaped text where [label](https://…) becomes a link."""
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+                  r'<a href="\2" target="_blank" rel="noopener">\1</a>', esc(text))
+
+
+def slides(items, sizes):
+    """Stacked images of a carousel; all but the first load when about to be shown."""
+    out = []
+    for i, (info, alt, attrs) in enumerate(items):
+        tag = img_tag(info, alt, sizes, cls="pimg on" if i == 0 else "pimg", eager=True, high=i == 0)
+        if i:
             tag = tag.replace(' src="', ' data-src="', 1).replace(' srcset="', ' data-srcset="', 1)
-        imgs.append(tag)
-    imgs = "".join(imgs)
+        out.append(tag.replace("<img ", f"<img {attrs} ", 1) if attrs else tag)
+    return "".join(out)
+
+
+def about_page(pg, portraits, videos):
+    about = pg.site["about"]
+    ui = lambda key: UI[key][pg.lang]
+    photos = slides([(info, pg.t(m["alt"]), "") for m, info in portraits],
+                    "(max-width: 720px) calc(100vw - 32px), 27vw")
     arrow = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
-    btns = (f'<button class="pbtn" type="button" data-step="-1" aria-label="{UI["prev_photo"][pg.lang]}">{arrow.format("M19 12H5m6-6-6 6 6 6")}</button>'
-            f'<button class="pbtn" type="button" data-step="1" aria-label="{UI["next_photo"][pg.lang]}">{arrow.format("M5 12h14m-6-6 6 6-6 6")}</button>')
-    paras = "".join(f"<p>{esc(t)}</p>" for t in about["paragraphs"][pg.lang])
+
+    def controls(group, prev, nxt, middle=""):
+        return (f'<div class="pbtns" role="group" aria-label="{ui(group)}">'
+                f'<button class="pbtn" type="button" data-step="-1" aria-label="{ui(prev)}">{arrow.format("M19 12H5m6-6-6 6 6 6")}</button>{middle}'
+                f'<button class="pbtn" type="button" data-step="1" aria-label="{ui(nxt)}">{arrow.format("M5 12h14m-6-6 6 6-6 6")}</button></div>')
+
+    video_block = ""
+    if videos:
+        first = pg.t(videos[0][0]["title"])
+        covers = slides([(info, pg.t(v["title"]), f'data-yt="{esc(v["youtube"])}"') for v, info in videos],
+                        "(max-width: 720px) calc(100vw - 32px), 73vw")
+        video_block = f"""<div class="videos car">
+<div class="vframe">{covers}<button class="vplay" type="button" data-watch="{ui("watch")}" aria-label="{esc(ui("watch") + ": " + first)}"><span class="play-ic">{PLAY_ICON}</span></button></div>
+{controls("videos", "prev_video", "next_video", f'<span class="vtitle" aria-live="polite">{esc(first)}</span>')}
+</div>"""
+    intro = "".join(f"<p>{rich(t)}</p>" for t in about["intro"][pg.lang])
+    paras = "".join(f"<p>{rich(t)}</p>" for t in about["paragraphs"][pg.lang])
     body = f"""{header(pg)}
 <main class="about">
-<div class="portrait">
-<button class="pframe" type="button" aria-label="{UI["next_portrait"][pg.lang]}">{imgs}</button>
-<div class="pbtns" role="group" aria-label="{UI["portraits"][pg.lang]}">{btns}</div>
+<div class="intro">{intro}</div>
+<div class="media">
+<div class="portrait car">
+<button class="pframe" type="button" aria-label="{ui("next_portrait")}">{photos}</button>
+{controls("portraits", "prev_photo", "next_photo")}
+</div>
+{video_block}
 </div>
 <div class="bio">
 <blockquote class="quote">{esc(pg.t(about["quote"]))}</blockquote>
@@ -859,6 +917,9 @@ def build():
     eyes = image(photos / "contact-eyes.jpg", (800, 1280, 1920, 2560), quality=76)
     portraits = [(m, image(photos / m["file"], (520, 800, 1040), quality=74)) for m in site["about"]["portraits"]]
 
+    videos = [(v, image(MEDIA / "videos" / f'{v["youtube"]}.jpg', (640, 960, 1280), quality=78))
+              for v in site["about"].get("videos", [])]
+
     posters, big_posters, stills = {}, {}, {}
     for p in projects:
         src = find_poster(p)
@@ -870,7 +931,7 @@ def build():
     for lang in LANGS:
         mk = lambda key: Page(site, lang, key, None)
         work_page(mk("work"), projects, posters, logo)
-        about_page(mk("about"), portraits)
+        about_page(mk("about"), portraits, videos)
         contact_page(mk("contact"), eyes)
         for i, p in enumerate(projects):
             nxt = projects[(i + 1) % len(projects)]

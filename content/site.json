@@ -15,6 +15,23 @@
   },
 
   "about": {
+    "intro": {
+      "ru": [
+        "Привет, меня зовут Саша, я режиссёр и оператор.",
+        "Я занимаюсь документалистикой во всех её проявлениях уже больше 10 лет. Я люблю запечатлевать время и людей внутри него. Являюсь частью культурного объединения [(меж)](https://www.youtube.com/channel/UCy5Jqbi1gSocLPCNp5sj6hg), в котором мы создаём и запечатлеваем лайвы в необычных местах."
+      ],
+      "en": [
+        "Hi, my name is Sasha, I’m a director and cinematographer.",
+        "I have been making documentary work in all its forms for more than 10 years. I love capturing time and the people inside it. I’m part of the cultural collective [(mezh)](https://www.youtube.com/channel/UCy5Jqbi1gSocLPCNp5sj6hg), where we create and film live sessions in unusual places."
+      ]
+    },
+    "videos": [
+      {"youtube": "vSmQomb7eCk", "title": {"ru": "Вентоулин", "en": "Ventoulin"}},
+      {"youtube": "FoDRwlswR4k", "title": {"ru": "Obnx Ska Sckankers", "en": "Obnx Ska Sckankers"}},
+      {"youtube": "tbWjajOVHWc", "title": {"ru": "Квинтет Сергея Храмцевича", "en": "Sergey Khramtsevich Quintet"}},
+      {"youtube": "Ah-jjje7Xhk", "title": {"ru": "USSSY", "en": "USSSY"}},
+      {"youtube": "iTaSIEC0pLg", "title": {"ru": "raj x nikolay kozlov", "en": "raj x nikolay kozlov"}}
+    ],
     "quote": {
       "ru": "«Жизнь — это бесконечное наблюдение за невидимым»",
       "en": "“Life is an endless observation of the invisible”"

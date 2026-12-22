@@ -63,3 +63,8 @@ DNS: домен зарегистрирован в reg.ru, но DNS-сервер�
 - static/hover/<slug>.mp4 — 4.4 c, без звука, 640×360 (у первой работы 854×480). Грузятся только при наведении, только на устройствах с мышью.
 - Новая работа: `python3 tools/hover_clip.py <slug>` (сам выберет самый динамичный кусок) или `python3 tools/hover_clip.py <slug> 0:12` (с указанного таймкода). Нужен ffmpeg (/opt/homebrew/bin/ffmpeg).
 - Описаний у работ сейчас нет (text пустой) — пользователь пришлёт свои.
+
+## «Обо мне» (2026-12-22)
+- Порядок: about.intro (первый абзац крупно; ссылки пишутся как `[текст](https://…)`) → блок «фото + видео» одной высоты → цитата и about.paragraphs.
+- Видео: about.videos в site.json (`youtube` — ID ролика, `title` ru/en), обложки — media/videos/<ID>.jpg. Плеер YouTube грузится только по нажатию.
+- Собирать локально через `/usr/bin/python3 build.py` (там есть Pillow; в Homebrew python3 его нет).
