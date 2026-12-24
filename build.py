@@ -67,6 +67,12 @@ def kinescope_id(value):
     return value.rsplit("/", 1)[-1]
 
 
+def vimeo_id(value):
+    """Ссылка на Vimeo или весь код вставки → "vimeo:<номер>:<код доступа>"."""
+    m = re.search(r"vimeo\.com/(?:video/)?(\d+)(?:/([0-9a-f]+)|\?(?:[^\"\s]*&)?h=([0-9a-f]+))?", value or "")
+    return f"vimeo:{m[1]}:{m[2] or m[3] or ''}" if m else ""
+
+
 def load_projects():
     projects = load_json("projects.json")
     seen = set()
@@ -85,16 +91,16 @@ def load_projects():
                     fail(f"{where} ({slug}): нет поля {key}.{lang}")
         if p.get("hidden"):
             continue
-        p["kinescope_id"] = kinescope_id(p.get("kinescope"))
+        p["kinescope_id"] = kinescope_id(p.get("kinescope")) or vimeo_id(p.get("vimeo"))
         p["color"] = PLACEHOLDER_COLORS[(len(out)) % len(PLACEHOLDER_COLORS)]
         if p.get("placeholder"):
             warnings.append(f"{slug}: это заглушка (placeholder: true)")
         elif not p["kinescope_id"]:
-            warnings.append(f"{slug}: нет ссылки на Kinescope")
+            warnings.append(f"{slug}: нет ссылки на Kinescope или Vimeo")
         for n, ep in enumerate(p.get("series") or [], 1):
-            ep["kinescope_id"] = kinescope_id(ep.get("kinescope"))
+            ep["kinescope_id"] = kinescope_id(ep.get("kinescope")) or vimeo_id(ep.get("vimeo"))
             if not ep["kinescope_id"] or not (ep.get("title") or {}).get("ru") or not (ep.get("title") or {}).get("en"):
-                fail(f"{where} ({slug}), серия №{n}: нужны kinescope, title.ru и title.en")
+                fail(f"{where} ({slug}), серия №{n}: нужны kinescope (или vimeo), title.ru и title.en")
         out.append(p)
     return out
 
@@ -406,13 +412,13 @@ main{flex:1 0 auto}
 .cap-row b{font:700 20px/1.1 var(--cond);letter-spacing:.01em;text-transform:uppercase}
 .cap-row span{flex:none;font-size:11px;font-weight:300;letter-spacing:.08em;text-transform:uppercase;color:#A6A6A0}
 .cap-d{margin:0;font-size:14px;line-height:1.45;font-weight:400;color:#A9A9A3}
+.frame>.pv{opacity:0;pointer-events:none;transition:opacity .3s ease}
+.frame>.pv.on{opacity:1}
 @media (hover:hover) and (min-width:641px){
 .cap-d{display:none}
 .tile{transition:opacity .5s ease .06s}
 .grid:has(.tile:hover) .tile:not(:hover){opacity:.5;transition-delay:.12s}
 .tile:hover .frame:has(>.ov)>img,.tile:focus-visible .frame:has(>.ov)>img{filter:brightness(.4)}
-.frame>.pv{opacity:0;pointer-events:none;transition:opacity .3s ease}
-.frame>.pv.on{opacity:1}
 .tile:hover .frame>.pv:has(~.ov){filter:brightness(.55)}
 .tile:hover .ov,.tile:focus-visible .ov{opacity:1;transform:none}
 }
@@ -565,6 +571,7 @@ body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .frame>.mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;background:rgba(8,8,8,var(--sh,0));pointer-events:none;transition:opacity .2s ease}
 .mark img{width:7%;height:auto;filter:drop-shadow(0 0 14px rgba(0,0,0,.45))}
 .mark .m-drhead{width:21%}
+.mark .m-lab-01001{width:17%}
 .mark .m-vivo{width:15%}
 .mark .m-figury{width:21%}
 .frame>.mark.tr{align-items:flex-end;justify-content:flex-start;gap:10px;padding:12px;background:radial-gradient(ellipse 52% 62% at 92% 4%,rgba(8,8,8,var(--sh,0)) 10%,rgba(8,8,8,0))}
@@ -576,6 +583,7 @@ body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .frame>.pv.on~.mark{opacity:0}
 .frame>.badge{inset:0 auto auto 0;width:auto;height:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 10px;background:rgba(11,11,11,.72);font-size:14px;line-height:18px}
 .eps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+@media (min-width:721px){.eps:not(:has(.ep:nth-child(5))){grid-auto-columns:calc((100% - 32px)/5)}}
 .ep{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;background:none;border:0;color:var(--mute);font:400 14px/1.25 "Sofia Sans",system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .2s}
 .ep-i{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#151514}
 .ep-i img{width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .2s}
@@ -598,10 +606,12 @@ if(m&&o&&c){o.onclick=function(){m.hidden=false;d.body.style.overflow='hidden';o
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)shut()})}
 function mark(st,x){st.querySelectorAll('.ep').forEach(function(y){if(y===x)y.setAttribute('aria-current','true');else y.removeAttribute('aria-current')});
 st.scrollTo({left:x.offsetLeft-st.offsetLeft-(st.clientWidth-x.offsetWidth)/2,behavior:'smooth'})}
+var KS='https://kinescope.io',VM='https://player.vimeo.com';
+function src(k,auto){var v=k.split(':');return v[1]?VM+'/video/'+v[1]+'?'+(v[2]?'h='+v[2]+'&':'')+'dnt=1&title=0&byline=0&portrait=0&color=ffffff'+(auto?'&autoplay=1':''):KS+'/embed/'+k+(auto?'?autoplay=1':'?preload=1')}
 d.querySelectorAll('.player[data-kinescope]').forEach(function(p){var b=p.querySelector('button'),warm=0;
 function pre(){if(warm)return;warm=1;var l=d.createElement('link');l.rel='preconnect';l.href='https://kinescope.io';d.head.appendChild(l)}
 b.addEventListener('pointerenter',pre);b.addEventListener('focus',pre);
-b.onclick=function(){var f=d.createElement('iframe');f.src='https://kinescope.io/embed/'+p.dataset.kinescope+'?autoplay=1';
+b.onclick=function(){var f=d.createElement('iframe');f.src=src(p.dataset.kinescope,1);
 f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write';f.allowFullscreen=true;
 f.title=b.getAttribute('aria-label');p.replaceChildren(f)};
 var st=p.parentNode.querySelector('.eps');if(st)st.addEventListener('click',function(e){var x=e.target.closest('.ep');if(!x)return;mark(st,x);p.dataset.kinescope=x.dataset.k;
@@ -620,7 +630,7 @@ pf.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx
 addEventListener('load',function(){load(1);load(n-1)})});
 var g=d.querySelector('.grid[data-lb]');if(g){var lb=null,last=null,pushed=0,idx=0,tiles=[].slice.call(g.querySelectorAll('a.tile[data-kinescope]'));
 var AR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="';
-var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,box=null,stage=null,pool=[],cur=null,turn=0,shown=0,gone=null,cvT=0,hvT=0,hov=null,KS='https://kinescope.io';
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,box=null,stage=null,pool=[],cur=null,turn=0,shown=0,gone=null,cvT=0,hvT=0,hov=null;
 /* заранее грузим плееры только там, где есть мышь и нормальный интернет (одна работа ≈ 3 МБ) */
 var net=navigator.connection||{},mouse=matchMedia('(hover:hover) and (pointer:fine)').matches,eager=mouse&&!net.saveData&&!/2g/.test(net.effectiveType||''),safari=/^((?!chrome|chromium|android).)*safari/i.test(navigator.userAgent);
 function drop(){if(gone){var z=gone;gone=null;z()}}
@@ -631,21 +641,24 @@ if(full){var big=pic(im);if(big.decode)big.decode().then(function(){c.appendChil
 return c}
 function reveal(ms){clearTimeout(cvT);cvT=setTimeout(function(){if(!lb)return;stage.querySelectorAll('.lb-cover').forEach(function(c){c.classList.add('off');setTimeout(function(){c.remove()},350)})},ms)}
 /* плееры живут в pool: наведённые — готовы и на паузе, cur — тот, что на экране. Просмотренный (used) удаляется */
-function tell(p,m,v){if(p.f.contentWindow)p.f.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:m,value:v,listener:'sa'}),KS)}
+function tell(p,m,v){if(!p.f.contentWindow)return;if(p.v)p.f.contentWindow.postMessage(m==='mute'?{method:'setMuted',value:true}:{method:m,value:v},VM);else p.f.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:m,value:v,listener:'sa'}),KS)}
 function toss(p){p.f.remove();pool=pool.filter(function(x){return x!==p})}
-function have(k){return pool.filter(function(x){return x.k===k&&!x.used})[0]}
+function have(k){return pool.filter(function(x){return x.k===k&&!x.used&&!x.bad})[0]}
 function take(k,auto){var p=have(k);if(p)return p;var f=d.createElement('iframe');
-f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write';f.allowFullscreen=true;f.inert=true;f.src=KS+'/embed/'+k+(auto?'?autoplay=1':'?preload=1');
-stage.insertBefore(f,stage.firstChild);p={k:k,f:f,t:Date.now(),auto:auto};pool.push(p);return p}
+f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write';f.allowFullscreen=true;f.inert=true;f.src=src(k,auto);
+stage.insertBefore(f,stage.firstChild);p={k:k,f:f,t:Date.now(),auto:auto,v:k.indexOf('vimeo:')===0};pool.push(p);
+/* Vimeo не пускает часть VPN и сетей: если плеер не ожил, не держим обложку, а показываем его сообщение */
+if(p.v)f.onload=function(){setTimeout(function(){if(p.ready)return;p.bad=1;if(p===cur&&shown)reveal(0)},3000)};
+return p}
 function warm(k,a){if(!eager||!k)return;build();if(have(k))return;var im=a&&a.querySelector('.frame>img');if(im)pic(im);
 var idle=function(){return pool.filter(function(x){return !x.used&&x!==cur})};
 idle().forEach(function(x){if(Date.now()-x.t<3500)toss(x)});if(idle().length>1)toss(idle()[0]);take(k)}
 function ahead(p){if(!lb||p!==cur)return;var c=box.querySelector('.eps:not(.old) .ep[aria-current]'),x=c&&c.nextElementSibling,a=tiles[(idx+1)%tiles.length];if(x)warm(x.dataset.k);else warm(a.dataset.kinescope,a)}
 function start(p){p.n=0;if(p.auto)return;tell(p,'play');if(safari)setTimeout(function(){if(p===cur&&!p.on){tell(p,'mute');tell(p,'play')}},1200)}
-addEventListener('message',function(e){if(e.origin!==KS)return;var p=pool.filter(function(x){return x.f.contentWindow===e.source})[0],m=e.data;if(!p)return;
-if(typeof m==='string'){try{m=JSON.parse(m)}catch(x){return}}if(!m||m.context!=='player.js')return;
-if(m.event==='ready'){p.ready=1;tell(p,'addEventListener','play');tell(p,'addEventListener','timeupdate');if(p===cur){start(p);reveal(mouse?6000:3000)}}
-else if(p===cur&&!p.on&&(m.event==='play'||m.event==='timeupdate'&&m.value&&m.value.seconds>0&&++p.n>1)){p.on=1;if(shown)reveal(0);setTimeout(ahead,1500,p)}});
+addEventListener('message',function(e){if(e.origin!==KS&&e.origin!==VM)return;var p=pool.filter(function(x){return x.f.contentWindow===e.source})[0],m=e.data;if(!p)return;
+if(typeof m==='string'){try{m=JSON.parse(m)}catch(x){return}}if(!m||!p.v&&m.context!=='player.js')return;var val=m.value||m.data;
+if(m.event==='ready'){if(p.v&&p.ready)return;p.ready=1;p.bad=0;tell(p,'addEventListener',p.v?'playing':'play');tell(p,'addEventListener','timeupdate');if(p===cur){start(p);reveal(mouse?6000:3000)}}
+else if(p===cur&&!p.on&&(m.event===(p.v?'playing':'play')||m.event==='timeupdate'&&val&&val.seconds>0&&++p.n>1)){p.on=1;if(shown)reveal(0);setTimeout(ahead,1500,p)}});
 g.addEventListener('pointerover',function(e){var a=e.target.closest('a.tile[data-kinescope]');if(a===hov)return;hov=a;clearTimeout(hvT);if(a)hvT=setTimeout(function(){if(!lb)warm(a.dataset.kinescope,a)},90)});
 g.addEventListener('pointerleave',function(){hov=null;clearTimeout(hvT)});
 g.addEventListener('focusin',function(e){var a=e.target.closest('a.tile[data-kinescope]');if(a&&a.matches(':focus-visible'))warm(a.dataset.kinescope,a)});
@@ -656,7 +669,7 @@ function go(c,k,t,say,first){var n=++turn;clearTimeout(cvT);if(cur)cur.used=1;cu
 if(cur.ready)start(cur);
 if(!first){c.classList.add('in');box.classList.remove('see')}stage.appendChild(c);
 var swap=function(){if(n!==turn)return;stage.querySelectorAll('.lb-cover').forEach(function(x){if(x!==c)x.remove()});pool.forEach(function(x){if(x.used&&x!==cur)toss(x)});
-cur.f.classList.add('cur');cur.f.inert=false;say();box.classList.remove('dim');box.classList.add('see');shown=1;reveal(cur.on?0:9000)};
+cur.f.classList.add('cur');cur.f.inert=false;say();box.classList.remove('dim');box.classList.add('see');shown=1;reveal(cur.on||cur.bad?0:9000)};
 if(first||calm)swap();else setTimeout(swap,200)}
 function close(back){if(!lb)return;clearTimeout(cvT);turn++;var a=last,r=a&&a.getBoundingClientRect();lb=cur=null;
 if(r&&(r.bottom<60||r.top>innerHeight-60))a.scrollIntoView({block:'center'});
