@@ -1,6 +1,9 @@
 [
   {
     "slug": "dom",
+    "mark": "narkomfin.png",
+    "mark_pos": "top-right",
+    "mark_shade": 0.6,
     "title": {"ru": "Дом Наркомфина",  "en": "Narkomfin"},
     "type": {"ru": "Реклама",  "en": "Commercial"},
     "year": 2024,
@@ -17,6 +20,8 @@
   },
   {
     "slug": "doctor-head",
+    "mark": "drhead.png",
+    "mark_shade": 0.1,
     "title": {"ru": "Dr.Head",  "en": "Dr.Head"},
     "type": {"ru": "Реклама",  "en": "Commercial"},
     "year": 2025,
@@ -36,15 +41,15 @@
     "type": {"ru": "Документальный",  "en": "Documentary"},
     "year": 2023,
     "text": {"ru": "",  "en": ""},
-    "mark": "ges2.png",
+    "mark": ["ges2.png", "beat-2024.svg"],
     "mark_pos": "top-right",
+    "mark_shade": 0.84,
     "kinescope": "https://kinescope.io/mv9WHFi5scQCA2KDTucdX6"
   },
   {
     "slug": "sber",
     "title": {"ru": "Научная премия Сбера",  "en": "Sber Science Award"},
-    "type": {"ru": "Серия документальных фильмов",  "en": "Documentary series"},
-    "type_short": {"ru": "Документальная серия",  "en": "Documentary series"},
+    "type": {"ru": "Документальный",  "en": "Documentary"},
     "mark": "sber.png",
     "badge": {"ru": "Трейлер + 6 фильмов",  "en": "Trailer + 6 films"},
     "text": {"ru": "", "en": ""},
@@ -61,7 +66,7 @@
   },
   {
     "slug": "open-studios",
-    "title": {"ru": "Открытые студии 14 сезон",  "en": "Open Studios Season 14"},
+    "title": {"ru": "Открытые студии",  "en": "Open Studios"},
     "type": {"ru": "Документальный",  "en": "Documentary"},
     "text": {"ru": "", "en": ""},
     "kinescope": "https://kinescope.io/oKs7Kxhemhow4nhZSgnUAs"
@@ -138,6 +143,8 @@
   },
   {
     "slug": "vivo",
+    "mark": "vivo.png",
+    "mark_shade": 0.22,
     "title": {"ru": "Vivo V20 Series",  "en": "Vivo V20 Series"},
     "type": {"ru": "Реклама",  "en": "Commercial"},
     "year": 2021,
@@ -146,6 +153,8 @@
   },
   {
     "slug": "golf",
+    "mark": "figury.png",
+    "mark_shade": 0.24,
     "title": {"ru": "Strong Figures",  "en": "Strong Figures"},
     "type": {"ru": "Реклама",  "en": "Commercial"},
     "year": 2021,
